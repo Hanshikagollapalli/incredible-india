@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Indian Heritage Theme - Saffron, White, Green, Blue */
+    --background: 0 0% 100%;
+    --foreground: 25 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 50% 15%;
+
+    /* Primary: Saffron/Orange - India's vibrant color */
+    --primary: 30 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Deep Green - India flag green */
+    --secondary: 128 83% 28%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 40% 96%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Accent: Navy Blue - Ashoka Chakra blue */
+    --accent: 240 100% 25%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 30% 88%;
+    --input: 30 30% 88%;
+    --ring: 30 100% 60%;
+
+    --radius: 0.5rem;
+
+    /* Gradient colors for hero sections */
+    --gradient-saffron: 30 100% 60%;
+    --gradient-orange: 25 95% 53%;
+    --gradient-green: 128 83% 28%;
+    --gradient-blue: 240 100% 25%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 25 50% 15%;
+    --sidebar-primary: 30 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 40% 96%;
+    --sidebar-accent-foreground: 25 50% 15%;
+    --sidebar-border: 30 30% 88%;
+    --sidebar-ring: 30 100% 60%;
+  }
+
+  .dark {
+    --background: 25 30% 8%;
+    --foreground: 30 40% 95%;
+
+    --card: 25 25% 12%;
+    --card-foreground: 30 40% 95%;
+
+    --popover: 25 25% 12%;
+    --popover-foreground: 30 40% 95%;
+
+    --primary: 30 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 128 70% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 25 25% 18%;
+    --muted-foreground: 30 30% 65%;
+
+    --accent: 240 90% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 25% 18%;
+    --input: 25 25% 18%;
+    --ring: 30 100% 60%;
+
+    --sidebar-background: 25 30% 8%;
+    --sidebar-foreground: 30 40% 95%;
+    --sidebar-primary: 30 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 25% 18%;
+    --sidebar-accent-foreground: 30 40% 95%;
+    --sidebar-border: 25 25% 18%;
+    --sidebar-ring: 30 100% 60%;
+  }
+}
+
+@layer utilities {
+  /* Heritage gradient backgrounds */
+  .gradient-india {
+    background: linear-gradient(135deg, hsl(var(--gradient-saffron)) 0%, hsl(var(--gradient-orange)) 100%);
+  }
+  
+  .gradient-tricolor {
+    background: linear-gradient(180deg, hsl(var(--gradient-saffron)) 0%, hsl(0 0% 100%) 50%, hsl(var(--gradient-green)) 100%);
+  }
+
+  /* Smooth animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
